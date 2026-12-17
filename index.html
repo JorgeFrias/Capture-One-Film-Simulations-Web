@@ -19,6 +19,7 @@
 <header class="bar">
   <a class="wordmark" href="#top">Film Simulations Layered <span>for Capture One</span></a>
   <nav aria-label="Primary">
+    <a class="navlink" href="#how">How it works</a>
     <a class="navlink" href="#install">Install</a>
     <a class="navlink" href="https://github.com/JorgeFrias/Capture-One-Film-Simulations" rel="noopener">GitHub</a>
     <a class="pill primary" href="https://github.com/JorgeFrias/Capture-One-Film-Simulations/archive/refs/heads/main.zip" rel="noopener">Download ZIP</a>
@@ -57,67 +58,75 @@
   </div>
 </section>
 
-<section id="stocks" class="sec wrap">
-  <p class="mono eyebrow">02 · Same photo, eight stocks</p>
-  <h2>Pick a stock. <span>The photo stays the same.</span></h2>
-  <p class="lede">One frame from the shopping street, one film layer at a time. Base curve 01 Film Standard, grain off.</p>
-  <div class="stocks-grid">
-    <figure class="ba" id="compare" style="--pos:50%">
-      <div class="ba-frame">
-        <picture class="ba-before"><source type="image/avif" srcset="assets/img/compare-before-800.avif 800w, assets/img/compare-before-1600.avif 1600w" sizes="(min-width:1240px) 1200px, 100vw"><img src="assets/img/compare-before-1200.jpg" width="1600" height="1067" alt="Shopping street in Korea, default rendering." loading="lazy" decoding="async"></picture>
-        <picture class="ba-after"><source type="image/avif" srcset="assets/img/compare-fuji-fortia-sp-800.avif 800w, assets/img/compare-fuji-fortia-sp-1600.avif 1600w" sizes="(min-width:1240px) 1200px, 100vw"><img src="assets/img/compare-fuji-fortia-sp-1200.jpg" width="1600" height="1067" alt="The same street with the Fortia SP film style." loading="lazy" decoding="async"></picture>
-        <span class="ba-label l mono">Original</span><span class="ba-label r mono">Film style</span>
-        <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Compare the original with the film style">
-      </div>
-      <figcaption class="cap mono" aria-live="polite">01 Film Standard + Fuji ▸ Fortia SP ▸ 01 Base (70%)</figcaption>
-    </figure>
-    <fieldset class="swap list" data-target="#compare" data-base="assets/img/" data-mode="after">
-      <legend class="sr-only">Choose a film stock</legend>
-      <label><input type="radio" name="stock" value="compare-fuji-fortia-sp" checked data-caption="01 Film Standard + Fuji ▸ Fortia SP ▸ 01 Base (70%)" data-alt-before="Shopping street in Korea, default rendering." data-alt-after="The same street with the Fortia SP film style."><i class="chip" style="--chip:"></i><span>Fortia SP <small>Fuji</small></span></label>
-      <label><input type="radio" name="stock" value="compare-kodak-portra-400" data-caption="01 Film Standard + Kodak ▸ Portra 400 ▸ 01 Base (70%)" data-alt-before="Shopping street in Korea, default rendering." data-alt-after="The same street with the Portra 400 film style."><i class="chip" style="--chip:"></i><span>Portra 400 <small>Kodak</small></span></label>
-      <label><input type="radio" name="stock" value="compare-kodak-gold-200" data-caption="01 Film Standard + Kodak ▸ Gold 200 ▸ 01 Base (70%)" data-alt-before="Shopping street in Korea, default rendering." data-alt-after="The same street with the Gold 200 film style."><i class="chip" style="--chip:"></i><span>Gold 200 <small>Kodak</small></span></label>
-      <label><input type="radio" name="stock" value="compare-kodak-ektar-100" data-caption="01 Film Standard + Kodak ▸ Ektar 100 ▸ 01 Base (70%)" data-alt-before="Shopping street in Korea, default rendering." data-alt-after="The same street with the Ektar 100 film style."><i class="chip" style="--chip:"></i><span>Ektar 100 <small>Kodak</small></span></label>
-      <label><input type="radio" name="stock" value="compare-fuji-400h" data-caption="01 Film Standard + Fuji ▸ 400H ▸ 01 Base (70%)" data-alt-before="Shopping street in Korea, default rendering." data-alt-after="The same street with the 400H film style."><i class="chip" style="--chip:"></i><span>400H <small>Fuji</small></span></label>
-      <label><input type="radio" name="stock" value="compare-fuji-velvia-50" data-caption="01 Film Standard + Fuji ▸ Velvia 50 ▸ 01 Base (70%)" data-alt-before="Shopping street in Korea, default rendering." data-alt-after="The same street with the Velvia 50 film style."><i class="chip" style="--chip:"></i><span>Velvia 50 <small>Fuji</small></span></label>
-      <label><input type="radio" name="stock" value="compare-fuji-t64" data-caption="01 Film Standard + Fuji ▸ T64 ▸ 01 Base (70%)" data-alt-before="Shopping street in Korea, default rendering." data-alt-after="The same street with the T64 film style."><i class="chip" style="--chip:"></i><span>T64 <small>Fuji</small></span></label>
-      <label><input type="radio" name="stock" value="compare-ilford-hp5" data-caption="01 Film Standard + Ilford ▸ HP5 ▸ 01 Base (70%)" data-alt-before="Shopping street in Korea, default rendering." data-alt-after="The same street with the HP5 film style."><i class="chip" style="--chip:"></i><span>HP5 <small>Ilford</small></span></label>
-    </fieldset>
-  </div>
-</section>
-
 <div class="marquee" aria-hidden="true"><div class="track"><b>Agfa</b><span>Optima 100 II</span><span>Portrait XPS 160</span><span>RSX 200 II</span><span>RSX 50 II</span><span>Scala 200</span><span>Ultra 100</span><span>Ultra 50</span><span>Vista 100</span><span>Vista 400</span><span>Vista 800</span><b>Fuji</b><span>160C</span><span>160S</span><span>400H</span><span>800Z</span><span>Astia 100F</span><span>FP-100c</span><span>FP-100c Negative</span><span>FP-3000b</span><span>FP-3000b Negative</span><span>Fortia SP</span><span>Neopan 1600</span><span>Neopan 400</span><span>Provia 100F</span><span>Provia 400X</span><span>Sensia 100</span><span>Superia 100</span><span>Superia 1600</span><span>Superia 400</span><span>Superia 800</span><span>T64</span><span>Velvia 100</span><span>Velvia 100F</span><span>Velvia 50</span><b>Ilford</b><span>Delta 3200</span><span>HP5</span><span>Pan F Plus 50</span><b>Kodak</b><span>BW400CN</span><span>E100G</span><span>E100VS</span><span>E200</span><span>Ektachrome 64</span><span>Ektachrome 64T</span><span>Ektar 100</span><span>Ektar 25</span><span>Elite 50 II</span><span>Elite Chrome 160T</span><span>Gold 100</span><span>Gold 200</span><span>Max 800</span><span>Plus-X 125</span><span>Portra 100T</span><span>Portra 160</span><span>Portra 160 NC</span><span>Portra 160 VC</span><span>Portra 400</span><span>Portra 400 NC</span><span>Portra 400 UC</span><span>Portra 400 VC</span><span>Portra 800</span><span>Royal Gold 400</span><span>T-MAX 3200</span><span>TRI-X 320</span><span>TRI-X 400</span><span>UltraMax 400</span><span>UltraMax 800</span><b>Polaroid</b><span>665</span><span>665 Negative</span><span>669</span><span>690</span><span>Time-Zero (Expired)</span><b>PX</b><span>PX-100UV+</span><span>PX-680</span><span>PX-70</span></div><div class="track"><b>Agfa</b><span>Optima 100 II</span><span>Portrait XPS 160</span><span>RSX 200 II</span><span>RSX 50 II</span><span>Scala 200</span><span>Ultra 100</span><span>Ultra 50</span><span>Vista 100</span><span>Vista 400</span><span>Vista 800</span><b>Fuji</b><span>160C</span><span>160S</span><span>400H</span><span>800Z</span><span>Astia 100F</span><span>FP-100c</span><span>FP-100c Negative</span><span>FP-3000b</span><span>FP-3000b Negative</span><span>Fortia SP</span><span>Neopan 1600</span><span>Neopan 400</span><span>Provia 100F</span><span>Provia 400X</span><span>Sensia 100</span><span>Superia 100</span><span>Superia 1600</span><span>Superia 400</span><span>Superia 800</span><span>T64</span><span>Velvia 100</span><span>Velvia 100F</span><span>Velvia 50</span><b>Ilford</b><span>Delta 3200</span><span>HP5</span><span>Pan F Plus 50</span><b>Kodak</b><span>BW400CN</span><span>E100G</span><span>E100VS</span><span>E200</span><span>Ektachrome 64</span><span>Ektachrome 64T</span><span>Ektar 100</span><span>Ektar 25</span><span>Elite 50 II</span><span>Elite Chrome 160T</span><span>Gold 100</span><span>Gold 200</span><span>Max 800</span><span>Plus-X 125</span><span>Portra 100T</span><span>Portra 160</span><span>Portra 160 NC</span><span>Portra 160 VC</span><span>Portra 400</span><span>Portra 400 NC</span><span>Portra 400 UC</span><span>Portra 400 VC</span><span>Portra 800</span><span>Royal Gold 400</span><span>T-MAX 3200</span><span>TRI-X 320</span><span>TRI-X 400</span><span>UltraMax 400</span><span>UltraMax 800</span><b>Polaroid</b><span>665</span><span>665 Negative</span><span>669</span><span>690</span><span>Time-Zero (Expired)</span><b>PX</b><span>PX-100UV+</span><span>PX-680</span><span>PX-70</span></div></div>
 
 <section id="how" class="sec wrap">
-  <p class="mono eyebrow">03 · How it works</p>
+  <p class="mono eyebrow">02 · How it works</p>
   <h2>Four layers. <span>Each one does one job.</span></h2>
-  <div class="how-grid">
-    <ol class="layers" aria-label="Layer stack">
-      <li>Background: your exposure and white balance</li>
-      <li>Base curve</li>
-      <li class="hot">Film style at 70%</li>
-      <li>Utility (optional)</li>
-      <li>Grain (optional)</li>
-    </ol>
-    <div>
-      <p class="note">First, once: in Styles and Presets, open the … menu and turn on Stack Styles. Styles then add up instead of replacing each other.</p>
-      <ol class="steps">
-        <li><h3>Balance the photo</h3><p>Set exposure, white balance and highlight and shadow recovery on the Background layer. The styles never touch them.</p></li>
-        <li><h3>Pick a base curve</h3><p>Start with 01 Film Standard. Use 02 Film Extra Shadow for harsh sun, 04 Linear Response for a flat canvas, 05 Auto to get your camera's own look back.</p></li>
-        <li><h3>Hover, then click a stock</h3><p>Hover over 01 Base to 05 ++ to preview. One click adds a named adjustment layer at 70% opacity.</p></li>
-        <li><h3>Set the strength</h3><p>Drag the layer's opacity: 30–50% for a hint, 100% for the full look. For skin in open shade, add 01 Skin Tone (Warm &amp; Even).</p></li>
-        <li><h3>Add grain last</h3><p>Choose from 00 Grain Off to 06 Pushed High ISO. Grain lives on its own, so it stays when you switch stocks.</p></li>
-      </ol>
+  <p class="lede">Tap a layer to see what it does. Drag the film layer's opacity and turn grain on to see the stack work on a real photo.</p>
+  <div class="lab">
+    <figure class="lab-view" style="--film:1">
+      <picture><source type="image/avif" srcset="assets/img/scene-03-before-800.avif 800w, assets/img/scene-03-before-1600.avif 1600w" sizes="(min-width:900px) 60vw, 100vw"><img src="assets/img/scene-03-before-1200.jpg" width="1200" height="800" alt="Street vendor under a pink umbrella, previewed with the layers you turn on." loading="lazy" decoding="async"></picture>
+      <picture class="lab-film"><source type="image/avif" srcset="assets/img/scene-03-after-800.avif 800w, assets/img/scene-03-after-1600.avif 1600w" sizes="(min-width:900px) 60vw, 100vw"><img src="assets/img/scene-03-after-1200.jpg" width="1200" height="800" alt="" loading="lazy" decoding="async"></picture>
+      <div class="lab-grain" aria-hidden="true"></div>
+      <figcaption class="ba-label l mono" id="lab-read">Film style 70%</figcaption>
+    </figure>
+    <div class="lab-side">
+      <fieldset class="panel">
+        <legend class="mono eyebrow">Layers</legend>
+        <label><input type="radio" name="layer" value="grain"><span class="ly-n mono">04</span><span>Grain</span><small class="mono" data-show="grain">Off</small></label>
+        <label><input type="radio" name="layer" value="util"><span class="ly-n mono">03</span><span>Utility</span><small class="mono">Optional</small></label>
+        <label><input type="radio" name="layer" value="film" checked><span class="ly-n mono">02</span><span>Film style</span><small class="mono" data-show="film">70%</small></label>
+        <label><input type="radio" name="layer" value="curve"><span class="ly-n mono">01</span><span>Base curve</span><small class="mono">01 Film Standard</small></label>
+        <label><input type="radio" name="layer" value="bg"><span class="ly-n mono">00</span><span>Background</span><small class="mono">Yours</small></label>
+      </fieldset>
+      <div class="info" data-for="bg"><h3>Background: your edit</h3><p>Exposure, white balance, highlight and shadow recovery, and your camera's sharpening. The styles never touch this layer.</p></div>
+      <div class="info" data-for="curve"><h3>Base curve: the starting tone</h3><p>Start with 01 Film Standard. 02 Film Extra Shadow for harsh sun, 03 Film High Contrast for punch, 04 Linear Response for a flat canvas, 05 Auto to get your camera's own look back.</p></div>
+      <div class="info" data-for="film"><h3>Film style: the colour</h3><p>One click adds a named adjustment layer at 70%. Drag its opacity: 30–50% for a hint, 100% for the full look.</p>
+        <label class="ctl"><span>Opacity</span><input type="range" id="lab-film" min="0" max="100" value="70" aria-valuetext="70%"><output for="lab-film" class="mono">70%</output></label>
+        <p class="mono hint">The preview tops out at 70%, the strength these photos were exported at.</p></div>
+      <div class="info" data-for="util"><h3>Utility: fix one thing</h3><p>01 Skin Tone (Warm &amp; Even) evens out skin in open shade without changing the rest of the photo.</p></div>
+      <div class="info" data-for="grain"><h3>Grain: added last</h3><p>From 00 Grain Off to 06 Pushed High ISO. Grain lives on its own layer, so it stays when you switch stocks.</p>
+        <label class="ctl"><span>Grain</span><input type="checkbox" id="lab-grain" role="switch"></label></div>
     </div>
   </div>
+  <p class="note">First, once: in Styles and Presets, open the … menu and turn on Stack Styles. Styles then add up instead of replacing each other.</p>
+  <ol class="steps">
+    <li><h3>Balance the photo</h3><p>Exposure and white balance on the Background layer.</p></li>
+    <li><h3>Pick a base curve</h3><p>01 Film Standard is the safe start.</p></li>
+    <li><h3>Hover, then click a stock</h3><p>Hover over 01 Base to 05 ++ to preview it.</p></li>
+    <li><h3>Set the strength</h3><p>Drag the layer's opacity.</p></li>
+    <li><h3>Add grain last</h3><p>Pick one to suit your sensor.</p></li>
+  </ol>
 </section>
 
-<section class="sec wrap" aria-labelledby="cat-h">
-  <p class="mono eyebrow">04 · Catalogue</p>
-  <h2 id="cat-h">73 stocks. <span>Is yours here?</span></h2>
-  <p class="mono readout"><span data-total="brands">6</span> BRANDS · <span data-total="stocks">73</span> STOCKS · <span data-total="styles">586</span> STYLES · UP TO 18 PER FOLDER</p>
+<section id="cameras" class="sec wrap">
+  <p class="mono eyebrow">03 · Cameras</p>
+  <h2>Built for any camera. <span>Not just the two it was made on.</span></h2>
+  <ul class="brands mono" aria-label="Camera brands">
+    <li>Fujifilm</li><li>Sony</li><li>Canon</li><li>Nikon</li><li>Leica</li><li>OM System</li><li>Olympus</li><li>Panasonic</li><li>Hasselblad</li><li>Phase One</li><li>Pentax</li><li>Ricoh</li>
+  </ul>
+  <p class="lede">If Capture One opens your raw files, the styles work on them. Here's why.</p>
+  <ul class="fixed why">
+    <li><strong>Your camera profile stays.</strong> The base curves set only the film curve and leave the ICC profile alone, so Capture One keeps your camera's own profile and maps the curve to it.</li>
+    <li><strong>Sensors are evened out first.</strong> Capture One's camera profiles turn every sensor into the same neutral starting point. The film layer sits on top, so one stock looks the same on two bodies.</li>
+    <li><strong>Only colour and tone change.</strong> Each style adjusts curves, colour balance and saturation on its own layer. Sharpening, noise and lens corrections stay as your camera's raw defaults set them.</li>
+    <li><strong>Tested on very different sensors.</strong> The photos on this page come from a 40 MP Fujifilm X-Trans sensor and a 20 MP Micro Four Thirds Bayer sensor, with the same film layer on both.</li>
+    <li><strong>Fujifilm users:</strong> start with 01 Film Standard so the style doesn't stack on top of an in-camera film simulation. 05 Auto brings the simulation back.</li>
+    <li><strong>Smaller sensors:</strong> on 20 MP or less, pick one grain level finer so the grain matches a high-resolution camera.</li>
+  </ul>
+  <p class="note">Brand names are trademarks of their owners and are listed only to describe compatibility.</p>
+</section>
+
+<section id="catalogue-sec" class="sec" aria-labelledby="cat-h">
+  <div class="wrap">
+    <p class="mono eyebrow">04 · Catalogue</p>
+    <h2 id="cat-h">73 stocks. <span>Is yours here?</span></h2>
+    <p class="mono readout"><span data-total="brands">6</span> BRANDS · <span data-total="stocks">73</span> STOCKS · <span data-total="styles">586</span> STYLES · UP TO 18 PER FOLDER</p>
+    <p class="note">Each stock folder holds numbered variants: 01 Base, then - - and - for a cleaner look, + to ++++ for a stronger, pushed one. C-41 is colour negative, E-6 is slide film.</p>
+  </div>
   <div id="catalogue"></div>
-  <noscript><p class="note">The full list is in the <a href="https://github.com/JorgeFrias/Capture-One-Film-Simulations">repository</a>.</p></noscript>
-  <p class="note">Each stock folder holds numbered variants: 01 Base, then - - and - for a cleaner look, + to ++++ for a stronger, pushed one.</p>
+  <noscript><p class="note wrap">The full list is in the <a href="https://github.com/JorgeFrias/Capture-One-Film-Simulations">repository</a>.</p></noscript>
 </section>
 
 <section id="fixed" class="sec wrap">
@@ -165,13 +174,16 @@ git clone https://github.com/JorgeFrias/Capture-One-Film-Simulations.git "Captur
   </div>
 </section>
 
-<section class="sec wrap close">
-  <h2>Free to use. <span>Free to change.</span></h2>
-  <p class="lede">MIT licensed. If it helps your photos, a star helps others find it.</p>
-  <p class="cta">
-    <a class="pill primary" href="https://github.com/JorgeFrias/Capture-One-Film-Simulations/archive/refs/heads/main.zip" rel="noopener">Download ZIP</a>
-    <a class="pill ghost" href="https://github.com/JorgeFrias/Capture-One-Film-Simulations" rel="noopener">Star on GitHub</a>
-  </p>
+<section class="close">
+  <picture class="close-bg"><source type="image/avif" srcset="assets/img/scene-05-after-800.avif 800w, assets/img/scene-05-after-1600.avif 1600w" sizes="100vw"><img src="assets/img/scene-05-after-1200.jpg" width="1200" height="800" alt="" loading="lazy" decoding="async"></picture>
+  <div class="wrap close-in">
+    <h2>Free to use. <span>Free to change.</span></h2>
+    <p class="lede">MIT licensed. If it helps your photos, a star helps others find it.</p>
+    <p class="cta">
+      <a class="pill primary" href="https://github.com/JorgeFrias/Capture-One-Film-Simulations/archive/refs/heads/main.zip" rel="noopener">Download ZIP</a>
+      <a class="pill ghost" href="https://github.com/JorgeFrias/Capture-One-Film-Simulations" rel="noopener">Star on GitHub</a>
+    </p>
+  </div>
 </section>
 </main>
 

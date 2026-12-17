@@ -4,43 +4,63 @@
   "stocks": [
    {
     "name": "Optima 100 II",
-    "styles": 7
+    "styles": 7,
+    "type": "C-41",
+    "note": "Fine-grained, true-to-life colour negative."
    },
    {
     "name": "Portrait XPS 160",
-    "styles": 7
+    "styles": 7,
+    "type": "C-41",
+    "note": "Soft contrast tuned for natural skin."
    },
    {
     "name": "RSX 200 II",
-    "styles": 8
+    "styles": 8,
+    "type": "E-6",
+    "note": "Pro slide film with neutral, clean colour."
    },
    {
     "name": "RSX 50 II",
-    "styles": 4
+    "styles": 4,
+    "type": "E-6",
+    "note": "Slow slide film: fine grain, rich colour."
    },
    {
     "name": "Scala 200",
-    "styles": 9
+    "styles": 9,
+    "type": "B&W",
+    "note": "Black-and-white slide film with deep blacks."
    },
    {
     "name": "Ultra 100",
-    "styles": 7
+    "styles": 7,
+    "type": "C-41",
+    "note": "Punchy, highly saturated colour negative."
    },
    {
     "name": "Ultra 50",
-    "styles": 7
+    "styles": 7,
+    "type": "C-41",
+    "note": "Slow and very saturated, made for landscapes."
    },
    {
     "name": "Vista 100",
-    "styles": 14
+    "styles": 14,
+    "type": "C-41",
+    "note": "Everyday consumer film with bright colour."
    },
    {
     "name": "Vista 400",
-    "styles": 12
+    "styles": 12,
+    "type": "C-41",
+    "note": "Consumer all-rounder, a little warm."
    },
    {
     "name": "Vista 800",
-    "styles": 12
+    "styles": 12,
+    "type": "C-41",
+    "note": "Fast consumer film, more grain and punch."
    }
   ]
  },
@@ -49,95 +69,141 @@
   "stocks": [
    {
     "name": "160C",
-    "styles": 3
+    "styles": 3,
+    "type": "C-41",
+    "note": "Higher-contrast sibling of Pro 160S."
    },
    {
     "name": "160S",
-    "styles": 8
+    "styles": 8,
+    "type": "C-41",
+    "note": "Low-contrast pro film for skin tones."
    },
    {
     "name": "400H",
-    "styles": 3
+    "styles": 3,
+    "type": "C-41",
+    "note": "Pastel colour with airy greens. A wedding favourite."
    },
    {
     "name": "800Z",
-    "styles": 3
+    "styles": 3,
+    "type": "C-41",
+    "note": "Fast portrait film with soft, clean skin."
    },
    {
     "name": "Astia 100F",
-    "styles": 9
+    "styles": 9,
+    "type": "E-6",
+    "note": "Soft slide film with gentle skin tones."
    },
    {
     "name": "FP-100c",
-    "styles": 12
+    "styles": 12,
+    "type": "Instant",
+    "note": "Peel-apart instant colour, slightly cool."
    },
    {
     "name": "FP-100c Negative",
-    "styles": 7
+    "styles": 7,
+    "type": "Instant",
+    "note": "The peel-apart negative side: gritty, inverted tones."
    },
    {
     "name": "FP-3000b",
-    "styles": 7
+    "styles": 7,
+    "type": "Instant",
+    "note": "Fast peel-apart black and white."
    },
    {
     "name": "FP-3000b Negative",
-    "styles": 7
+    "styles": 7,
+    "type": "Instant",
+    "note": "The B&W peel-apart negative, rough and raw."
    },
    {
     "name": "Fortia SP",
-    "styles": 10
+    "styles": 10,
+    "type": "E-6",
+    "note": "Ultra-vivid slide film, very saturated reds."
    },
    {
     "name": "Neopan 1600",
-    "styles": 4
+    "styles": 4,
+    "type": "B&W",
+    "note": "Fast black and white for low light."
    },
    {
     "name": "Neopan 400",
-    "styles": 9
+    "styles": 9,
+    "type": "B&W",
+    "note": "Crisp, fine-grained black and white."
    },
    {
     "name": "Provia 100F",
-    "styles": 11
+    "styles": 11,
+    "type": "E-6",
+    "note": "Neutral reference slide film."
    },
    {
     "name": "Provia 400X",
-    "styles": 13
+    "styles": 13,
+    "type": "E-6",
+    "note": "Fast slide film, still clean and neutral."
    },
    {
     "name": "Sensia 100",
-    "styles": 8
+    "styles": 8,
+    "type": "E-6",
+    "note": "Consumer slide film, bright and friendly."
    },
    {
     "name": "Superia 100",
-    "styles": 4
+    "styles": 4,
+    "type": "C-41",
+    "note": "Fine-grained everyday film, cool greens."
    },
    {
     "name": "Superia 1600",
-    "styles": 4
+    "styles": 4,
+    "type": "C-41",
+    "note": "Very fast consumer film for night and indoors."
    },
    {
     "name": "Superia 400",
-    "styles": 4
+    "styles": 4,
+    "type": "C-41",
+    "note": "The classic drugstore look: green shadows."
    },
    {
     "name": "Superia 800",
-    "styles": 4
+    "styles": 4,
+    "type": "C-41",
+    "note": "Fast everyday film, more grain."
    },
    {
     "name": "T64",
-    "styles": 6
+    "styles": 6,
+    "type": "E-6",
+    "note": "Tungsten-balanced slide film, cool by daylight."
    },
    {
     "name": "Velvia 100",
-    "styles": 8
+    "styles": 8,
+    "type": "E-6",
+    "note": "Vivid slide film, a little calmer than Velvia 50."
    },
    {
     "name": "Velvia 100F",
-    "styles": 8
+    "styles": 8,
+    "type": "E-6",
+    "note": "Fine-grained, saturated but more natural Velvia."
    },
    {
     "name": "Velvia 50",
-    "styles": 12
+    "styles": 12,
+    "type": "E-6",
+    "note": "The landscape legend: intense colour and contrast."
    }
   ]
  },
@@ -146,15 +212,21 @@
   "stocks": [
    {
     "name": "Delta 3200",
-    "styles": 4
+    "styles": 4,
+    "type": "B&W",
+    "note": "Very fast black and white, big grain."
    },
    {
     "name": "HP5",
-    "styles": 3
+    "styles": 3,
+    "type": "B&W",
+    "note": "Classic forgiving black and white, ISO 400."
    },
    {
     "name": "Pan F Plus 50",
-    "styles": 5
+    "styles": 5,
+    "type": "B&W",
+    "note": "Slow and smooth, almost grainless black and white."
    }
   ]
  },
@@ -163,119 +235,177 @@
   "stocks": [
    {
     "name": "BW400CN",
-    "styles": 9
+    "styles": 9,
+    "type": "B&W",
+    "note": "Chromogenic black and white, smooth and soft."
    },
    {
     "name": "E100G",
-    "styles": 11
+    "styles": 11,
+    "type": "E-6",
+    "note": "Neutral modern Ektachrome with fine grain."
    },
    {
     "name": "E100VS",
-    "styles": 11
+    "styles": 11,
+    "type": "E-6",
+    "note": "Very saturated Ektachrome."
    },
    {
     "name": "E200",
-    "styles": 13
+    "styles": 13,
+    "type": "E-6",
+    "note": "Fast Ektachrome that pushes well."
    },
    {
     "name": "Ektachrome 64",
-    "styles": 8
+    "styles": 8,
+    "type": "E-6",
+    "note": "Older daylight slide film, cool and crisp."
    },
    {
     "name": "Ektachrome 64T",
-    "styles": 5
+    "styles": 5,
+    "type": "E-6",
+    "note": "Tungsten slide film, blue by daylight."
    },
    {
     "name": "Ektar 100",
-    "styles": 16
+    "styles": 16,
+    "type": "C-41",
+    "note": "Sharpest, most saturated Kodak negative."
    },
    {
     "name": "Ektar 25",
-    "styles": 7
+    "styles": 7,
+    "type": "C-41",
+    "note": "Very slow, ultra-fine-grained colour negative."
    },
    {
     "name": "Elite 50 II",
-    "styles": 7
+    "styles": 7,
+    "type": "E-6",
+    "note": "Slow consumer slide film, rich colour."
    },
    {
     "name": "Elite Chrome 160T",
-    "styles": 9
+    "styles": 9,
+    "type": "E-6",
+    "note": "Tungsten slide film for indoor light."
    },
    {
     "name": "Gold 100",
-    "styles": 16
+    "styles": 16,
+    "type": "C-41",
+    "note": "Warm everyday film, fine grain."
    },
    {
     "name": "Gold 200",
-    "styles": 16
+    "styles": 16,
+    "type": "C-41",
+    "note": "Golden-hour warmth in every frame."
    },
    {
     "name": "Max 800",
-    "styles": 18
+    "styles": 18,
+    "type": "C-41",
+    "note": "Fast consumer film, warm and grainy."
    },
    {
     "name": "Plus-X 125",
-    "styles": 5
+    "styles": 5,
+    "type": "B&W",
+    "note": "Medium-speed black and white, classic tones."
    },
    {
     "name": "Portra 100T",
-    "styles": 7
+    "styles": 7,
+    "type": "C-41",
+    "note": "Tungsten-balanced Portra for indoor light."
    },
    {
     "name": "Portra 160",
-    "styles": 3
+    "styles": 3,
+    "type": "C-41",
+    "note": "Soft, natural skin and gentle contrast."
    },
    {
     "name": "Portra 160 NC",
-    "styles": 4
+    "styles": 4,
+    "type": "C-41",
+    "note": "Natural colour: the most muted Portra."
    },
    {
     "name": "Portra 160 VC",
-    "styles": 4
+    "styles": 4,
+    "type": "C-41",
+    "note": "Vivid colour: more punch than 160 NC."
    },
    {
     "name": "Portra 400",
-    "styles": 3
+    "styles": 3,
+    "type": "C-41",
+    "note": "The portrait standard: warm skin, wide latitude."
    },
    {
     "name": "Portra 400 NC",
-    "styles": 4
+    "styles": 4,
+    "type": "C-41",
+    "note": "Natural colour, soft and muted."
    },
    {
     "name": "Portra 400 UC",
-    "styles": 4
+    "styles": 4,
+    "type": "C-41",
+    "note": "Ultra colour: the most saturated Portra."
    },
    {
     "name": "Portra 400 VC",
-    "styles": 4
+    "styles": 4,
+    "type": "C-41",
+    "note": "Vivid colour with extra contrast."
    },
    {
     "name": "Portra 800",
-    "styles": 4
+    "styles": 4,
+    "type": "C-41",
+    "note": "Fast Portra, warm with visible grain."
    },
    {
     "name": "Royal Gold 400",
-    "styles": 13
+    "styles": 13,
+    "type": "C-41",
+    "note": "Sharper, richer Gold for consumers."
    },
    {
     "name": "T-MAX 3200",
-    "styles": 3
+    "styles": 3,
+    "type": "B&W",
+    "note": "Very fast T-grain black and white."
    },
    {
     "name": "TRI-X 320",
-    "styles": 6
+    "styles": 6,
+    "type": "B&W",
+    "note": "Pro Tri-X with a long, soft toe."
    },
    {
     "name": "TRI-X 400",
-    "styles": 4
+    "styles": 4,
+    "type": "B&W",
+    "note": "The photojournalist's black and white: gritty contrast."
    },
    {
     "name": "UltraMax 400",
-    "styles": 15
+    "styles": 15,
+    "type": "C-41",
+    "note": "Warm, saturated everyday film."
    },
    {
     "name": "UltraMax 800",
-    "styles": 14
+    "styles": 14,
+    "type": "C-41",
+    "note": "Fast UltraMax, more grain."
    }
   ]
  },
@@ -284,23 +414,33 @@
   "stocks": [
    {
     "name": "665",
-    "styles": 5
+    "styles": 5,
+    "type": "Instant",
+    "note": "Peel-apart black-and-white positive."
    },
    {
     "name": "665 Negative",
-    "styles": 4
+    "styles": 4,
+    "type": "Instant",
+    "note": "The 665 negative: fine detail, odd tones."
    },
    {
     "name": "669",
-    "styles": 9
+    "styles": 9,
+    "type": "Instant",
+    "note": "Peel-apart colour, soft and faded."
    },
    {
     "name": "690",
-    "styles": 13
+    "styles": 13,
+    "type": "Instant",
+    "note": "Peel-apart colour, punchier than 669."
    },
    {
     "name": "Time-Zero (Expired)",
-    "styles": 10
+    "styles": 10,
+    "type": "Instant",
+    "note": "Expired SX-70 film: shifted, dreamy colour."
    }
   ]
  },
@@ -309,15 +449,21 @@
   "stocks": [
    {
     "name": "PX-100UV+",
-    "styles": 12
+    "styles": 12,
+    "type": "Instant",
+    "note": "Impossible Project B&W instant, warm tones."
    },
    {
     "name": "PX-680",
-    "styles": 12
+    "styles": 12,
+    "type": "Instant",
+    "note": "Impossible Project colour for 600 cameras."
    },
    {
     "name": "PX-70",
-    "styles": 15
+    "styles": 15,
+    "type": "Instant",
+    "note": "Impossible Project colour for SX-70 cameras."
    }
   ]
  }

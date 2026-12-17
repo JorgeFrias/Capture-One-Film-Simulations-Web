@@ -52,7 +52,7 @@
     });
   });
 
-  // 4. Catalogue + totals from data-catalog.json (static fallbacks stay on failure).
+  // 4. Catalogue as film strips + totals from data-catalog.json (static fallbacks stay on failure).
   function el(tag, text, cls) {
     var e = document.createElement(tag);
     if (text != null) e.textContent = text;
@@ -62,23 +62,52 @@
   var cat = $('#catalogue');
   if (cat && window.fetch) {
     fetch('data-catalog.json').then(function (r) { return r.json(); }).then(function (data) {
-      var open = matchMedia('(min-width:768px)').matches, tot = { brands: data.length, stocks: 0, styles: 0 };
-      var frag = document.createDocumentFragment();
+      var tot = { brands: data.length, stocks: 0, styles: 0 }, frag = document.createDocumentFragment();
       data.forEach(function (b) {
-        var n = 0, ul = el('ul');
-        b.stocks.forEach(function (s) {
+        var n = 0, strip = el('div', null, 'strip');
+        strip.setAttribute('role', 'list');
+        strip.setAttribute('tabindex', '0');
+        strip.setAttribute('aria-label', b.brand + ' stocks');
+        b.stocks.forEach(function (s, i) {
           n += s.styles;
-          ul.appendChild(el('li', s.name + ' \u2014 ' + s.styles + ' styles'));
+          var f = el('div', null, 'frame'), edge = el('span', null, 'edge'), k = String(i + 1).padStart(2, '0');
+          f.setAttribute('role', 'listitem');
+          edge.appendChild(el('span', b.brand + ' ' + (s.type || '')));
+          edge.appendChild(el('span', '\u25b8 ' + k + 'A'));
+          f.appendChild(edge);
+          f.appendChild(el('h4', s.name));
+          f.appendChild(el('p', s.note || ''));
+          f.appendChild(el('span', s.styles + ' styles', 'tag'));
+          strip.appendChild(f);
         });
         tot.stocks += b.stocks.length; tot.styles += n;
-        var d = el('details'), sm = el('summary', b.brand + ' \u00b7 ' + b.stocks.length + ' stocks');
-        d.open = open;
-        d.appendChild(sm); d.appendChild(ul); frag.appendChild(d);
+        var roll = el('div', null, 'roll'), head = el('div', null, 'roll-h');
+        head.appendChild(el('h3', b.brand));
+        head.appendChild(el('span', b.stocks.length + ' stocks \u00b7 ' + n + ' styles', 'mono'));
+        roll.appendChild(head); roll.appendChild(strip); frag.appendChild(roll);
       });
-      cat.textContent = '';
-      cat.appendChild(frag);
+      cat.replaceChildren(frag);
       $$('[data-total]').forEach(function (t) { t.textContent = tot[t.dataset.total]; });
     }).catch(function () {});
+  }
+
+  // 4b. Layer lab: film opacity drives the after image (capped at the exported 70%), grain toggles a noise overlay.
+  var view = $('.lab-view'), film = $('#lab-film'), grain = $('#lab-grain');
+  if (view && film) {
+    var setFilm = function () {
+      var v = film.value + '%';
+      view.style.setProperty('--film', Math.min(film.value, 70) / 70);
+      film.setAttribute('aria-valuetext', v);
+      $$('output[for=lab-film], [data-show=film]').forEach(function (o) { o.textContent = v; });
+      $('#lab-read').textContent = 'Film style ' + v + (grain && grain.checked ? ' \u00b7 Grain' : '');
+    };
+    film.addEventListener('input', setFilm);
+    if (grain) grain.addEventListener('change', function () {
+      view.classList.toggle('grain', grain.checked);
+      $('[data-show=grain]').textContent = grain.checked ? 'On' : 'Off';
+      setFilm();
+    });
+    setFilm();
   }
 
   // 5. Default install tab.

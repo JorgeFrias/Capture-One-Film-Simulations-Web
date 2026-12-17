@@ -63,11 +63,16 @@
   if (cat && window.fetch) {
     fetch('data-catalog.json').then(function (r) { return r.json(); }).then(function (data) {
       var tot = { brands: data.length, stocks: 0, styles: 0 }, frag = document.createDocumentFragment();
-      data.forEach(function (b) {
-        var n = 0, strip = el('div', null, 'strip');
+      var pills = el('fieldset', null, 'swap');
+      pills.appendChild(el('legend', 'Choose a brand', 'sr-only'));
+      frag.appendChild(pills);
+      data.forEach(function (b, bi) {
+        var n = 0, strip = el('div', null, 'strip'), id = 'roll-' + bi;
+        strip.id = id;
         strip.setAttribute('role', 'list');
         strip.setAttribute('tabindex', '0');
         strip.setAttribute('aria-label', b.brand + ' stocks');
+        strip.hidden = bi > 0;
         b.stocks.forEach(function (s, i) {
           n += s.styles;
           var f = el('div', null, 'frame'), edge = el('span', null, 'edge'), k = String(i + 1).padStart(2, '0');
@@ -81,10 +86,19 @@
           strip.appendChild(f);
         });
         tot.stocks += b.stocks.length; tot.styles += n;
-        var roll = el('div', null, 'roll'), head = el('div', null, 'roll-h');
-        head.appendChild(el('h3', b.brand));
-        head.appendChild(el('span', b.stocks.length + ' stocks \u00b7 ' + n + ' styles', 'mono'));
-        roll.appendChild(head); roll.appendChild(strip); frag.appendChild(roll);
+        var lb = el('label'), r = el('input');
+        r.type = 'radio'; r.name = 'brand'; r.checked = bi === 0;
+        r.setAttribute('aria-controls', id);
+        r.addEventListener('change', function () {
+          $$('.strip', cat).forEach(function (s) { s.hidden = s.id !== id; });
+          strip.scrollLeft = 0;
+        });
+        lb.appendChild(r);
+        var t = el('span', b.brand + ' ');
+        t.appendChild(el('small', String(b.stocks.length)));
+        lb.appendChild(t);
+        pills.appendChild(lb);
+        frag.appendChild(strip);
       });
       cat.replaceChildren(frag);
       $$('[data-total]').forEach(function (t) { t.textContent = tot[t.dataset.total]; });

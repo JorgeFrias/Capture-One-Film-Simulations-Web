@@ -1,4 +1,5 @@
 (function () {
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
@@ -25,6 +26,8 @@
       var r = e.target, fig = $(fs.dataset.target);
       if (!fig || r.type !== 'radio') return;
       var base = (fs.dataset.base || '') + r.value, pair = fs.dataset.mode !== 'after';
+      var ai = $('.ba-after img', fig);
+      if (ai) { fig.classList.add('loading'); ai.addEventListener('load', function () { fig.classList.remove('loading'); }, { once: true }); }
       if (pair) setPic($('.ba-before', fig), base + '-before', r.dataset.altBefore);
       setPic($('.ba-after', fig), pair ? base + '-after' : base, r.dataset.altAfter);
       var c = $('figcaption', fig);
@@ -77,6 +80,7 @@
           n += s.styles;
           var f = el('div', null, 'frame'), edge = el('span', null, 'edge'), k = String(i + 1).padStart(2, '0');
           f.setAttribute('role', 'listitem');
+          f.style.setProperty('--i', i);
           edge.appendChild(el('span', b.brand + ' ' + (s.type || '')));
           edge.appendChild(el('span', '\u25b8 ' + k + 'A'));
           f.appendChild(edge);
@@ -122,6 +126,22 @@
       setFilm();
     });
     setFilm();
+  }
+
+  // 6. Motion: reveal sections below the fold, ease the closing photo in.
+  if (!calm && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    $$('.sec > *, .fixed li, .steps li, .brands li').forEach(function (n) {
+      if (n.getBoundingClientRect().top < innerHeight) return; // already visible: never hide it
+      var p = n.parentElement, k = Array.prototype.indexOf.call(p.children, n);
+      if (/^(UL|OL)$/.test(p.tagName)) n.style.setProperty('--d', Math.min(k, 8) * 60 + 'ms');
+      n.classList.add('rv'); io.observe(n);
+    });
+    var cl = $('.close');
+    if (cl) io.observe(cl);
+
   }
 
   // 5. Default install tab.

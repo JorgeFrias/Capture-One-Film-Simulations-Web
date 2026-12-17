@@ -179,7 +179,9 @@ h3{font-size:18px;line-height:1.25;font-weight:500;letter-spacing:-.02em}
 .copy:hover{background:var(--surface-2)}
 @media(min-width:900px){
   #install{display:grid;grid-template-columns:5fr 6fr;column-gap:8.33%;align-items:start}
-  .install{margin-top:0}
+  .install-title{grid-column:1/-1}
+  .install-head{margin-top:32px}.install-head .lede{margin-top:0}
+  .install{margin-top:32px}
 }
 
 /* close: full-bleed photo + footer */
@@ -204,3 +206,26 @@ h3{font-size:18px;line-height:1.25;font-weight:500;letter-spacing:-.02em}
 .marquee+.sec{margin-top:72px}
 .close h2{font-size:var(--fs-d);font-weight:600;line-height:1.02;letter-spacing:-.035em;max-width:none;text-shadow:0 2px 24px rgb(0 0 0/.45)}
 .close .lede{font-size:clamp(18px,1.6vw,22px);font-weight:500;color:rgb(255 255 255/.88);margin-top:20px;text-shadow:0 1px 12px rgb(0 0 0/.5)}
+
+/* motion: quiet, only when the user allows it */
+@media (prefers-reduced-motion:no-preference){
+  .rv{opacity:0;transform:translateY(14px);transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+  .rv.in{opacity:1;transform:none}
+  .hero h1,.hero .lede,.hero .readout,.hero .cta,.hero-media{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+  .hero h1 span{animation:fade 1.4s .35s ease both}
+  .hero .lede{animation-delay:.12s}.hero .readout{animation-delay:.2s}.hero .cta{animation-delay:.28s}.hero-media{animation-delay:.36s}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}}
+  @keyframes fade{from{opacity:0}}
+  .pill{transition:background var(--ease),transform var(--ease)}
+  .pill:active,.swap label:active{transform:scale(.97)}
+  .ba picture{transition:opacity .35s ease}
+  .ba.loading .ba-after,.ba.loading .ba-before{opacity:.55}
+  .info{opacity:0;transition:opacity .35s ease}
+  .lab-side:has([value=bg]:checked) [data-for=bg],.lab-side:has([value=curve]:checked) [data-for=curve],.lab-side:has([value=film]:checked) [data-for=film],.lab-side:has([value=util]:checked) [data-for=util],.lab-side:has([value=grain]:checked) [data-for=grain]{opacity:1}
+  .lab-view.grain .lab-grain{animation:grain .6s steps(5) infinite}
+  @keyframes grain{20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}}
+  .strip .frame{animation:frame .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(min(var(--i,0),10) * 40ms)}
+  @keyframes frame{from{opacity:0;transform:translateX(18px)}}
+  .close-bg img{transform:scale(1.07);transition:transform 3.2s cubic-bezier(.2,.7,.2,1)}
+  .close.in .close-bg img{transform:none}
+}

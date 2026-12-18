@@ -1,0 +1,32 @@
+# One render per line, tab-separated:
+#   output stem <TAB> source image in the open C1 session (file name, no extension) <TAB> styles, top to bottom, separated by |
+# Styles are paths inside "Capture One Film Simulations Layered", without .costyle. Empty = unstyled (your Background edit only).
+# Grain is off unless a _Film Grain style is listed.
+# Source names are the raw file names in the session. Hero: 01 palace, 02 market street, 03 hanbok, 04 mountain, 05 night crosswalk.
+
+# Hero before/after pairs
+scene-01-before	DSCF2393
+scene-01-after	DSCF2393	_Base Curves/01 Film Standard|Fuji/Fortia SP/01 Base
+scene-02-before	DSCF7616
+scene-02-after	DSCF7616	_Base Curves/01 Film Standard|Fuji/Fortia SP/01 Base
+scene-03-before	DSCF2874
+scene-03-after	DSCF2874	_Base Curves/01 Film Standard|Fuji/Fortia SP/01 Base
+scene-04-before	DSCF1798
+scene-04-after	DSCF1798	_Base Curves/01 Film Standard|Fuji/Fortia SP/01 Base
+scene-05-before	DSCF5780
+scene-05-after	DSCF5780	_Base Curves/01 Film Standard|Fuji/Fortia SP/01 Base
+
+# Layer lab stages (scene-03)
+scene-03-curve	DSCF2874	_Base Curves/01 Film Standard
+scene-03-util	DSCF2874	_Base Curves/01 Film Standard|Fuji/Fortia SP/01 Base|_Utilities/01 Skin Tone (Warm & Even)
+scene-03-grain	DSCF2874	_Base Curves/01 Film Standard|Fuji/Fortia SP/01 Base|_Film Grain/03 Classic 35mm (ISO 400)
+
+# Film switcher: 8 stocks, same frame (DSCF2874)
+scene-03-kodak-portra-400	DSCF2874	_Base Curves/01 Film Standard|Kodak/Portra 400/01 Base
+scene-03-kodak-ektar-100	DSCF2874	_Base Curves/01 Film Standard|Kodak/Ektar 100/01 Base
+scene-03-kodak-tri-x-400	DSCF2874	_Base Curves/01 Film Standard|Kodak/TRI-X 400/01 Base
+scene-03-fuji-velvia-50	DSCF2874	_Base Curves/01 Film Standard|Fuji/Velvia 50/01 Base
+scene-03-fuji-superia-400	DSCF2874	_Base Curves/01 Film Standard|Fuji/Superia 400/01 Base
+scene-03-ilford-hp5	DSCF2874	_Base Curves/01 Film Standard|Ilford/HP5/01 Base
+scene-03-agfa-vista-400	DSCF2874	_Base Curves/01 Film Standard|Agfa/Vista 400/01 Base
+scene-03-polaroid-669	DSCF2874	_Base Curves/01 Film Standard|Polaroid/669/01 Base

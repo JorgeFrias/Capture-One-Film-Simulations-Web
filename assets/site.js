@@ -55,7 +55,7 @@
     });
   });
 
-  // 4. Catalogue as film strips + totals from data-catalog.json (static fallbacks stay on failure).
+  // 4. Catalogue as card strips + totals from data-catalog.json (static fallbacks stay on failure).
   function el(tag, text, cls) {
     var e = document.createElement(tag);
     if (text != null) e.textContent = text;
@@ -83,10 +83,22 @@
           f.style.setProperty('--i', i);
           edge.appendChild(el('span', b.brand + ' ' + (s.type || '')));
           edge.appendChild(el('span', '\u25b8 ' + k + 'A'));
-          f.appendChild(edge);
-          f.appendChild(el('h4', s.name));
-          f.appendChild(el('p', s.note || ''));
-          f.appendChild(el('span', s.styles + ' styles', 'tag'));
+          if (s.box) {
+            // Box card: palette names become hard-stop bands (or discs on a field), title on top, info below.
+            var box = el('div', null, 'box ' + (s.shape || 'bands') + (/^(cream|white|grey|yellow|orange|sky)$/.test(s.box[0]) ? ' ink-dark' : '')), c = s.box.map(function (x) { return 'var(--p-' + x + ')'; });
+            if (s.shape === 'circles') c.forEach(function (v, j) { box.style.setProperty('--c' + j, v); });
+            else box.style.background = 'linear-gradient(' + c.map(function (v, j) { return v + ' ' + j / c.length * 100 + '% ' + (j + 1) / c.length * 100 + '%'; }) + ')';
+            box.appendChild(el('h4', s.name));
+            f.classList.add('boxed');
+            f.appendChild(box);
+            f.appendChild(el('span', (s.type || '') + ' \u00b7 ' + s.styles + ' styles', 'tag'));
+            f.appendChild(el('p', s.note || ''));
+          } else {
+            f.appendChild(edge);
+            f.appendChild(el('h4', s.name));
+            f.appendChild(el('p', s.note || ''));
+            f.appendChild(el('span', s.styles + ' styles', 'tag'));
+          }
           strip.appendChild(f);
         });
         tot.stocks += b.stocks.length; tot.styles += n;

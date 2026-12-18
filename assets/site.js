@@ -68,7 +68,18 @@
       var tot = { brands: data.length, stocks: 0, styles: 0 }, frag = document.createDocumentFragment();
       var pills = el('fieldset', null, 'swap');
       pills.appendChild(el('legend', 'Choose a brand', 'sr-only'));
-      frag.appendChild(pills);
+      // Bar: brand pills + prev/next buttons that page the visible strip (hidden on touch, where swiping works).
+      var bar = el('div', null, 'cat-bar'), nav = el('div', null, 'cat-nav'), prev = el('button', '\u2190'), next = el('button', '\u2192');
+      var shown = function () { return $('.strip:not([hidden])', cat); };
+      var upd = function () { var s = shown(); prev.disabled = s.scrollLeft < 2; next.disabled = s.scrollLeft + s.clientWidth > s.scrollWidth - 2; };
+      [[prev, -1, 'Previous stocks'], [next, 1, 'Next stocks']].forEach(function (b) {
+        b[0].type = 'button';
+        b[0].setAttribute('aria-label', b[2]);
+        b[0].addEventListener('click', function () { var s = shown(); s.scrollBy({ left: b[1] * s.clientWidth * 0.8 }); });
+        nav.appendChild(b[0]);
+      });
+      bar.appendChild(pills); bar.appendChild(nav);
+      frag.appendChild(bar);
       data.forEach(function (b, bi) {
         var n = 0, strip = el('div', null, 'strip'), id = 'roll-' + bi;
         strip.id = id;
@@ -76,6 +87,7 @@
         strip.setAttribute('tabindex', '0');
         strip.setAttribute('aria-label', b.brand + ' stocks');
         strip.hidden = bi > 0;
+        strip.addEventListener('scroll', function () { upd(); }, { passive: true });
         b.stocks.forEach(function (s, i) {
           n += s.styles;
           var f = el('div', null, 'frame'), edge = el('span', null, 'edge'), k = String(i + 1).padStart(2, '0');
@@ -108,6 +120,7 @@
         r.addEventListener('change', function () {
           $$('.strip', cat).forEach(function (s) { s.hidden = s.id !== id; });
           strip.scrollLeft = 0;
+          upd();
         });
         lb.appendChild(r);
         var t = el('span', b.brand + ' ');
@@ -117,6 +130,7 @@
         frag.appendChild(strip);
       });
       cat.replaceChildren(frag);
+      upd();
       $$('[data-total]').forEach(function (t) { t.textContent = tot[t.dataset.total]; });
     }).catch(function () {});
   }

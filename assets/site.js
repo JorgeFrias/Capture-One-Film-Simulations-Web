@@ -21,7 +21,7 @@
     if (s) s.srcset = p + '-800.avif 800w, ' + p + '-1600.avif 1600w';
     if (i) { i.src = p + '-1200.jpg'; if (alt != null) i.alt = alt; }
   }
-  $$('.swap').forEach(function (fs) {
+  $$('.swap, .meter').forEach(function (fs) {
     fs.addEventListener('change', function (e) {
       var r = e.target, fig = $(fs.dataset.target);
       if (!fig || r.type !== 'radio') return;

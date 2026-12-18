@@ -17,7 +17,8 @@ lines=$(grep -v '^#' render-set.tsv | awk -F'\t' -v f="$FILTER" 'NF>=2 && $1 ~ f
 
 # Capture One applies styles by name and ~70 styles share the name "01 Base",
 # so each style we need gets a unique copy: "RT <path>" with a fresh UUID.
-rt_name() { echo "RT ${1//\// - }" | tr -cd 'A-Za-z0-9 ()-'; }
+# "+" becomes "p" so "04 +" and "05 ++" keep distinct names without a trailing space.
+rt_name() { s="RT ${1//\// - }"; echo "${s//+/p}" | tr -cd 'A-Za-z0-9 ()-'; }
 echo "$lines" | cut -f3 | tr '|' '\n' | grep . | sort -u | while IFS= read -r s; do
   src="$LAYERED/$s.costyle"; [ -f "$src" ] || { echo "Missing style: $s"; exit 1; }
   n=$(rt_name "$s")

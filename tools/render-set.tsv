@@ -30,3 +30,12 @@ scene-03-fuji-superia-400	DSCF2874	_Base Curves/01 Film Standard|Fuji/Superia 40
 scene-03-ilford-hp5	DSCF2874	_Base Curves/01 Film Standard|Ilford/HP5/01 Base
 scene-03-agfa-vista-400	DSCF2874	_Base Curves/01 Film Standard|Agfa/Vista 400/01 Base
 scene-03-polaroid-669	DSCF2874	_Base Curves/01 Film Standard|Polaroid/669/01 Base
+
+# Variants scale: Provia 100F is the one stock with every step from - - to ++++ (palace, DSCF2393)
+scene-01-provia-m2	DSCF2393	_Base Curves/01 Film Standard|Fuji/Provia 100F/02 - -
+scene-01-provia-m1	DSCF2393	_Base Curves/01 Film Standard|Fuji/Provia 100F/03 -
+scene-01-provia-base	DSCF2393	_Base Curves/01 Film Standard|Fuji/Provia 100F/01 Base
+scene-01-provia-p1	DSCF2393	_Base Curves/01 Film Standard|Fuji/Provia 100F/04 +
+scene-01-provia-p2	DSCF2393	_Base Curves/01 Film Standard|Fuji/Provia 100F/05 ++
+scene-01-provia-p3	DSCF2393	_Base Curves/01 Film Standard|Fuji/Provia 100F/06 +++
+scene-01-provia-p4	DSCF2393	_Base Curves/01 Film Standard|Fuji/Provia 100F/07 ++++

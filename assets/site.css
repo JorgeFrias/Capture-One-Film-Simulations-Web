@@ -229,3 +229,6 @@ h3{font-size:18px;line-height:1.25;font-weight:500;letter-spacing:-.02em}
   .close-bg img{transform:scale(1.07);transition:transform 3.2s cubic-bezier(.2,.7,.2,1)}
   .close.in .close-bg img{transform:none}
 }
+.lab-curve{position:absolute;inset:0}
+.swap.stocks{flex-wrap:wrap;overflow:visible;margin-top:16px;gap:6px}
+.swap.stocks label{min-height:36px;padding:0 14px;font-size:13px}

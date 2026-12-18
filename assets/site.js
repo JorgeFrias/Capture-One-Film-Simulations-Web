@@ -109,17 +109,22 @@
     }).catch(function () {});
   }
 
-  // 4b. Layer lab: film opacity drives the after image (capped at the exported 70%), grain toggles a noise overlay.
+  // 4b. Layer lab: original < base curve < film stock (opacity capped at the rendered 70%) < CSS grain.
   var view = $('.lab-view'), film = $('#lab-film'), grain = $('#lab-grain');
   if (view && film) {
+    var stockName = function () { var r = $('[name=labstock]:checked'); return r ? r.nextElementSibling.textContent : ''; };
     var setFilm = function () {
-      var v = film.value + '%';
+      var v = film.value + '%', n = stockName();
       view.style.setProperty('--film', Math.min(film.value, 70) / 70);
       film.setAttribute('aria-valuetext', v);
-      $$('output[for=lab-film], [data-show=film]').forEach(function (o) { o.textContent = v; });
-      $('#lab-read').textContent = 'Film style ' + v + (grain && grain.checked ? ' \u00b7 Grain' : '');
+      $$('output[for=lab-film]').forEach(function (o) { o.textContent = v; });
+      $('[data-show=film]').textContent = n + ' \u00b7 ' + v;
+      $('#lab-read').textContent = n + ' ' + v + (grain && grain.checked ? ' \u00b7 Grain' : '');
     };
     film.addEventListener('input', setFilm);
+    $$('[name=labstock]').forEach(function (r) {
+      r.addEventListener('change', function () { setPic($('.lab-film', view), 'assets/img/' + r.value); setFilm(); });
+    });
     if (grain) grain.addEventListener('change', function () {
       view.classList.toggle('grain', grain.checked);
       $('[data-show=grain]').textContent = grain.checked ? 'On' : 'Off';

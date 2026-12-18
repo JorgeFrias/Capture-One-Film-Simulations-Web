@@ -39,22 +39,22 @@
   <div class="hero-media">
     <figure class="ba" id="hero" style="--pos:50%">
       <div class="ba-frame">
-        <picture class="ba-before"><source type="image/avif" srcset="assets/img/scene-01-before-800.avif 800w, assets/img/scene-01-before-1600.avif 1600w" sizes="(min-width:1240px) 1200px, 100vw"><img src="assets/img/scene-01-before-1200.jpg" width="1600" height="1067" alt="Courtyard with a tiled-roof pavilion, a wide lawn and a woman walking across it, in Capture One's default rendering." fetchpriority="high" decoding="async"></picture>
-        <picture class="ba-after"><source type="image/avif" srcset="assets/img/scene-01-after-800.avif 800w, assets/img/scene-01-after-1600.avif 1600w" sizes="(min-width:1240px) 1200px, 100vw"><img src="assets/img/scene-01-after-1200.jpg" width="1600" height="1067" alt="The same courtyard with the Fortia SP film style." decoding="async"></picture>
+        <picture class="ba-before"><source type="image/avif" srcset="assets/img/scene-01-before-800.avif 800w, assets/img/scene-01-before-1600.avif 1600w" sizes="(min-width:1240px) 1200px, 100vw"><img src="assets/img/scene-01-before-1200.jpg" width="1600" height="1067" alt="A woman in white trousers walks toward a red-pillared palace hall under a leafy branch, in Capture One's default rendering." fetchpriority="high" decoding="async"></picture>
+        <picture class="ba-after"><source type="image/avif" srcset="assets/img/scene-01-after-800.avif 800w, assets/img/scene-01-after-1600.avif 1600w" sizes="(min-width:1240px) 1200px, 100vw"><img src="assets/img/scene-01-after-1200.jpg" width="1600" height="1067" alt="The same palace hall with the Fortia SP film style." decoding="async"></picture>
         <span class="ba-label l mono">Original</span><span class="ba-label r mono">Film style</span>
         <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Compare the original with the film style">
       </div>
-      <figcaption class="cap" aria-live="polite">Garden courtyard, Korea · Fujifilm X-E5</figcaption>
+      <figcaption class="cap" aria-live="polite">Palace hall, Korea · Fujifilm X-E5</figcaption>
     </figure>
     <fieldset class="swap" data-target="#hero" data-base="assets/img/" data-mode="pair">
       <legend class="sr-only">Choose a scene</legend>
-      <label><input type="radio" name="scene" value="scene-01" checked data-caption="Garden courtyard, Korea · Fujifilm X-E5" data-alt-before="Courtyard with a tiled-roof pavilion, a wide lawn and a woman walking across it, in Capture One's default rendering." data-alt-after="The same courtyard with the Fortia SP film style."><span>Courtyard</span></label>
-      <label><input type="radio" name="scene" value="scene-02" data-caption="Shopping street, Korea · Fujifilm X-E5" data-alt-before="Narrow shopping street with red Korean shop signs, a man by a doorway and parked cars under tower blocks, default rendering." data-alt-after="The same street with the Fortia SP film style."><span>Street</span></label>
-      <label><input type="radio" name="scene" value="scene-03" data-caption="Street vendor, Korea · Fujifilm X-E5" data-alt-before="Street vendor under a pink umbrella selling vegetables, two men talking beside a pickup truck, default rendering." data-alt-after="The same vendor scene with the Fortia SP film style."><span>Vendor</span></label>
-      <label><input type="radio" name="scene" value="scene-04" data-caption="Mountain and park, Korea · Olympus E-M5 III" data-alt-before="Grassy mound and park below a forested mountain on an overcast day, default rendering." data-alt-after="The same park with the Fortia SP film style."><span>Mountain</span></label>
-      <label><input type="radio" name="scene" value="scene-05" data-caption="Evening market street, Korea · Olympus E-M5 III" data-alt-before="Crowded market street at dusk under strings of bulbs and lit shop signs, default rendering." data-alt-after="The same market street with the Fortia SP film style."><span>Market</span></label>
+      <label><input type="radio" name="scene" value="scene-01" checked data-caption="Palace hall, Korea · Fujifilm X-E5" data-alt-before="A woman in white trousers walks toward a red-pillared palace hall under a leafy branch, in Capture One's default rendering." data-alt-after="The same palace hall with the Fortia SP film style."><span>Palace</span></label>
+      <label><input type="radio" name="scene" value="scene-02" data-caption="Market street, Korea · Fujifilm X-E5" data-alt-before="Market corner with Korean shop signs, striped awnings and two small trucks under an overcast sky, default rendering." data-alt-after="The same market street with the Fortia SP film style."><span>Market</span></label>
+      <label><input type="radio" name="scene" value="scene-03" data-caption="Palace courtyard, Korea · Fujifilm X-E5" data-alt-before="Two women in pale pink hanbok in a sandy palace courtyard under a clear blue sky, default rendering." data-alt-after="The same courtyard with the Fortia SP film style."><span>Hanbok</span></label>
+      <label><input type="radio" name="scene" value="scene-04" data-caption="Mountain ridge, Korea · Fujifilm X-E5" data-alt-before="Boardwalk along a green mountain ridge above a cliff, with mist over the valley below, default rendering." data-alt-after="The same ridge with the Fortia SP film style."><span>Ridge</span></label>
+      <label><input type="radio" name="scene" value="scene-05" data-caption="Night crosswalk, Korea · Fujifilm X-E5" data-alt-before="Two people with umbrellas wait at a wet crosswalk at night in front of a glowing shop window, default rendering." data-alt-after="The same crosswalk with the Fortia SP film style."><span>Crosswalk</span></label>
     </fieldset>
-    <p class="mono stack">01 Film Standard + Fuji ▸ Fortia SP ▸ 02 - - (70%) + 01 Skin Tone (Warm &amp; Even) + 02 Soft Portrait (ISO 160-200)</p>
+    <p class="mono stack">01 Film Standard + Fuji ▸ Fortia SP ▸ 01 Base (70%) · grain off</p>
   </div>
 </section>
 
@@ -66,7 +66,8 @@
   <p class="lede">Tap a layer to see what it does. Drag the film layer's opacity and turn grain on to see the stack work on a real photo.</p>
   <div class="lab">
     <figure class="lab-view" style="--film:1">
-      <picture><source type="image/avif" srcset="assets/img/scene-03-before-800.avif 800w, assets/img/scene-03-before-1600.avif 1600w" sizes="(min-width:900px) 60vw, 100vw"><img src="assets/img/scene-03-before-1200.jpg" width="1200" height="800" alt="Street vendor under a pink umbrella, previewed with the layers you turn on." loading="lazy" decoding="async"></picture>
+      <picture><source type="image/avif" srcset="assets/img/scene-03-before-800.avif 800w, assets/img/scene-03-before-1600.avif 1600w" sizes="(min-width:900px) 60vw, 100vw"><img src="assets/img/scene-03-before-1200.jpg" width="1200" height="800" alt="Two women in hanbok in a palace courtyard, previewed with the layers you turn on." loading="lazy" decoding="async"></picture>
+      <picture class="lab-curve"><source type="image/avif" srcset="assets/img/scene-03-curve-800.avif 800w, assets/img/scene-03-curve-1600.avif 1600w" sizes="(min-width:900px) 60vw, 100vw"><img src="assets/img/scene-03-curve-1200.jpg" width="1200" height="800" alt="" loading="lazy" decoding="async"></picture>
       <picture class="lab-film"><source type="image/avif" srcset="assets/img/scene-03-after-800.avif 800w, assets/img/scene-03-after-1600.avif 1600w" sizes="(min-width:900px) 60vw, 100vw"><img src="assets/img/scene-03-after-1200.jpg" width="1200" height="800" alt="" loading="lazy" decoding="async"></picture>
       <div class="lab-grain" aria-hidden="true"></div>
       <figcaption class="ba-label l mono" id="lab-read">Film style 70%</figcaption>
@@ -76,15 +77,16 @@
         <legend class="mono eyebrow">Layers</legend>
         <label><input type="radio" name="layer" value="grain"><span class="ly-n mono">04</span><span>Grain</span><small class="mono" data-show="grain">Off</small></label>
         <label><input type="radio" name="layer" value="util"><span class="ly-n mono">03</span><span>Utility</span><small class="mono">Optional</small></label>
-        <label><input type="radio" name="layer" value="film" checked><span class="ly-n mono">02</span><span>Film style</span><small class="mono" data-show="film">70%</small></label>
+        <label><input type="radio" name="layer" value="film" checked><span class="ly-n mono">02</span><span>Film style</span><small class="mono" data-show="film">Fortia SP · 70%</small></label>
         <label><input type="radio" name="layer" value="curve"><span class="ly-n mono">01</span><span>Base curve</span><small class="mono">01 Film Standard</small></label>
         <label><input type="radio" name="layer" value="bg"><span class="ly-n mono">00</span><span>Background</span><small class="mono">Yours</small></label>
       </fieldset>
       <div class="info" data-for="bg"><h3>Background: your edit</h3><p>Exposure, white balance, highlight and shadow recovery, and your camera's sharpening. The styles never touch this layer.</p></div>
       <div class="info" data-for="curve"><h3>Base curve: the starting tone</h3><p>Start with 01 Film Standard. 02 Film Extra Shadow for harsh sun, 03 Film High Contrast for punch, 04 Linear Response for a flat canvas, 05 Auto to get your camera's own look back.</p></div>
-      <div class="info" data-for="film"><h3>Film style: the colour</h3><p>One click adds a named adjustment layer at 70%. Drag its opacity: 30–50% for a hint, 100% for the full look.</p>
+      <div class="info" data-for="film"><h3>Film style: the colour</h3><p>One click adds a named adjustment layer at 70%. Pick a stock, then drag its opacity: 30–50% for a hint, 100% for the full look.</p>
+        <fieldset class="swap stocks"><legend class="sr-only">Choose a film stock</legend><label><input type="radio" name="labstock" value="scene-03-after" checked><span>Fortia SP</span></label><label><input type="radio" name="labstock" value="scene-03-kodak-portra-400"><span>Portra 400</span></label><label><input type="radio" name="labstock" value="scene-03-kodak-ektar-100"><span>Ektar 100</span></label><label><input type="radio" name="labstock" value="scene-03-kodak-tri-x-400"><span>Tri-X 400</span></label><label><input type="radio" name="labstock" value="scene-03-fuji-velvia-50"><span>Velvia 50</span></label><label><input type="radio" name="labstock" value="scene-03-fuji-superia-400"><span>Superia 400</span></label><label><input type="radio" name="labstock" value="scene-03-ilford-hp5"><span>HP5</span></label><label><input type="radio" name="labstock" value="scene-03-agfa-vista-400"><span>Vista 400</span></label><label><input type="radio" name="labstock" value="scene-03-polaroid-669"><span>Polaroid 669</span></label></fieldset>
         <label class="ctl"><span>Opacity</span><input type="range" id="lab-film" min="0" max="100" value="70" aria-valuetext="70%"><output for="lab-film" class="mono">70%</output></label>
-        <p class="mono hint">The preview tops out at 70%, the strength these photos were exported at.</p></div>
+        <p class="mono hint">At 0% you see the base curve alone. The preview tops out at 70%, the strength these frames were rendered at.</p></div>
       <div class="info" data-for="util"><h3>Utility: fix one thing</h3><p>01 Skin Tone (Warm &amp; Even) evens out skin in open shade without changing the rest of the photo.</p></div>
       <div class="info" data-for="grain"><h3>Grain: added last</h3><p>From 00 Grain Off to 06 Pushed High ISO. Grain lives on its own layer, so it stays when you switch stocks.</p>
         <label class="ctl"><span>Grain</span><input type="checkbox" id="lab-grain" role="switch"></label></div>
@@ -110,7 +112,7 @@
     <li><strong>Your camera profile stays.</strong> The base curves set only the film curve and leave the ICC profile alone, so Capture One keeps your camera's own profile and maps the curve to it.</li>
     <li><strong>Sensors are evened out first.</strong> Capture One's camera profiles turn every sensor into the same neutral starting point. The film layer sits on top, so one stock looks the same on two bodies.</li>
     <li><strong>Only colour and tone change.</strong> Each style adjusts curves, colour balance and saturation on its own layer. Sharpening, noise and lens corrections stay as your camera's raw defaults set them.</li>
-    <li><strong>Tested on very different sensors.</strong> The photos on this page come from a 40 MP Fujifilm X-Trans sensor and a 20 MP Micro Four Thirds Bayer sensor, with the same film layer on both.</li>
+    <li><strong>Tested on very different sensors.</strong> Built and checked on a 40 MP Fujifilm X-Trans sensor and a 20 MP Micro Four Thirds Bayer sensor, with the same film layer on both. The photos on this page are from the Fujifilm X-E5.</li>
     <li><strong>Fujifilm users:</strong> start with 01 Film Standard so the style doesn't stack on top of an in-camera film simulation. 05 Auto brings the simulation back.</li>
     <li><strong>Smaller sensors:</strong> on 20 MP or less, pick one grain level finer so the grain matches a high-resolution camera.</li>
   </ul>

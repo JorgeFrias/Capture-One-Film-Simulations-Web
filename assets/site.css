@@ -202,17 +202,6 @@ h3{font-size:18px;line-height:1.25;font-weight:500;letter-spacing:-.02em}
 .install-head h3{margin-top:24px}
 .install-head p:not(.eyebrow):not(.lede){color:var(--text-dim);max-width:52ch;margin-top:4px}
 .install{margin-top:32px;min-width:0}
-.tabs{display:inline-flex;padding:4px;border-radius:999px;background:var(--surface)}
-.tabs label{min-height:40px;padding:0 20px;display:inline-flex;align-items:center;border-radius:999px;font-size:var(--fs-small);color:var(--text-dim);cursor:pointer}
-.install:has(#os-mac:checked) [for=os-mac],.install:has(#os-win:checked) [for=os-win]{background:var(--surface-2);color:var(--text)}
-.install:has(#os-mac:focus-visible) [for=os-mac],.install:has(#os-win:focus-visible) [for=os-win]{outline:2px solid var(--focus);outline-offset:3px}
-.install:has(#os-win:checked) .mac{display:none}
-.install:has(#os-mac:checked) .win{display:none}
-.path{color:var(--text-dim);margin:16px 0 8px;overflow-wrap:anywhere}
-.code{position:relative}
-.code pre{margin:0;padding:48px 16px 16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow-x:auto;font:400 var(--fs-small)/1.6 var(--mono);white-space:pre;letter-spacing:0}
-.copy{position:absolute;top:8px;right:8px;min-height:36px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--text);font:500 var(--fs-small)/1 var(--sans);cursor:pointer}
-.copy:hover{background:var(--surface-2)}
 @media(min-width:900px){
   #install{display:grid;grid-template-columns:5fr 6fr;column-gap:8.33%;align-items:start}
   .install-title{grid-column:1/-1}

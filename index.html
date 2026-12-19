@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Film Simulations Layered, for Capture One">
-<meta property="og:description" content="Free film looks for Capture One, each on its own layer at 70%.">
+<meta property="og:description" content="Free film looks for Capture One, built in layers: base curve, film stock, skin and utility fixes, grain. Swap any one without redoing the rest.">
 <meta property="og:url" content="https://jorgefrias.github.io/Capture-One-Film-Simulations-Web/">
 <meta property="og:image" content="https://jorgefrias.github.io/Capture-One-Film-Simulations-Web/assets/img/og-card.jpg">
 <meta property="og:image:width" content="1200">
@@ -34,7 +34,7 @@
 
 <main id="main">
 <section id="top" class="hero wrap">
-  <h1>Film looks for Capture One. <span>Each on its own layer, at 70%.</span></h1>
+  <h1>Film looks for Capture One. <span>Each on its own layer.</span></h1>
   <p class="lede">586 free styles across 73 film stocks, rebuilt for Capture One 16 and later. Your exposure, white balance and sharpening stay exactly as you set them.</p>
   <p class="mono readout">ENGINE 1300 · 586 STYLES · 73 STOCKS · 6 BRANDS · MIT</p>
   <p class="cta">
@@ -89,10 +89,10 @@
       </fieldset>
       <div class="info" data-for="bg"><h3>Background: your edit</h3><p>Exposure, white balance, highlight and shadow recovery, and your camera's sharpening. The styles never touch this layer.</p></div>
       <div class="info" data-for="curve"><h3>Base curve: the starting tone</h3><p>Start with 01 Film Standard. 02 Film Extra Shadow for harsh sun, 03 Film High Contrast for punch, 04 Linear Response for a flat canvas, 05 Auto to get your camera's own look back.</p></div>
-      <div class="info" data-for="film"><h3>Film style: the colour</h3><p>One click adds a named adjustment layer at 70%. Pick a stock, then drag its opacity: 30–50% for a hint, 100% for the full look.</p>
-        <fieldset class="swap stocks"><legend class="sr-only">Choose a film stock</legend><label><input type="radio" name="labstock" value="scene-03-after" checked><span>Fortia SP</span></label><label><input type="radio" name="labstock" value="scene-03-kodak-portra-400"><span>Portra 400</span></label><label><input type="radio" name="labstock" value="scene-03-kodak-ektar-100"><span>Ektar 100</span></label><label><input type="radio" name="labstock" value="scene-03-kodak-tri-x-400"><span>Tri-X 400</span></label><label><input type="radio" name="labstock" value="scene-03-fuji-velvia-50"><span>Velvia 50</span></label><label><input type="radio" name="labstock" value="scene-03-fuji-superia-400"><span>Superia 400</span></label><label><input type="radio" name="labstock" value="scene-03-ilford-hp5"><span>HP5</span></label><label><input type="radio" name="labstock" value="scene-03-agfa-vista-400"><span>Vista 400</span></label><label><input type="radio" name="labstock" value="scene-03-polaroid-669"><span>Polaroid 669</span></label></fieldset>
+      <div class="info" data-for="film"><h3>Film style: the colour</h3><p>One click adds a named adjustment layer at 70%, or 100% for black and white stocks. Pick a stock, then drag its opacity: 30–50% for a hint, 100% for the full look.</p>
+        <fieldset class="swap stocks"><legend class="sr-only">Choose a film stock</legend><label><input type="radio" name="labstock" value="scene-03-after" checked><span>Fortia SP</span></label><label><input type="radio" name="labstock" value="scene-03-kodak-portra-400"><span>Portra 400</span></label><label><input type="radio" name="labstock" value="scene-03-kodak-ektar-100"><span>Ektar 100</span></label><label><input type="radio" name="labstock" value="scene-03-kodak-tri-x-400" data-max="100"><span>Tri-X 400</span></label><label><input type="radio" name="labstock" value="scene-03-fuji-velvia-50"><span>Velvia 50</span></label><label><input type="radio" name="labstock" value="scene-03-fuji-superia-400"><span>Superia 400</span></label><label><input type="radio" name="labstock" value="scene-03-ilford-hp5" data-max="100"><span>HP5</span></label><label><input type="radio" name="labstock" value="scene-03-agfa-vista-400"><span>Vista 400</span></label><label><input type="radio" name="labstock" value="scene-03-polaroid-669"><span>Polaroid 669</span></label></fieldset>
         <label class="ctl"><span>Opacity</span><input type="range" id="lab-film" min="0" max="100" value="70" aria-valuetext="70%"><output for="lab-film" class="mono">70%</output></label>
-        <p class="mono hint">At 0% you see the base curve alone. The preview tops out at 70%, the strength these frames were rendered at.</p></div>
+        <p class="mono hint">At 0% you see the base curve alone. The preview tops out at the strength each frame was rendered at.</p></div>
       <div class="info" data-for="util"><h3>Utility: fix one thing</h3><p>01 Skin Tone (Warm &amp; Even) evens out skin in open shade without changing the rest of the photo.</p></div>
       <div class="info" data-for="grain"><h3>Grain: added last</h3><p>From 00 Grain Off to 06 Pushed High ISO. Grain lives on its own layer, so it stays when you switch stocks.</p>
         <label class="ctl"><span>Grain</span><input type="checkbox" id="lab-grain" role="switch"></label></div>
@@ -170,7 +170,7 @@
     <li><strong>Your edits stay.</strong> The old styles reset sharpening, highlight and shadow recovery, contrast and clarity. These leave them alone.</li>
     <li><strong>No hidden skin-tone patch.</strong> All 586 old files carried a leftover -16 saturation skin edit. It's gone.</li>
     <li><strong>Gentler curves.</strong> The 2013 S-curves crushed shadows. Each film's colour split is kept; the extra contrast is cut to 25%.</li>
-    <li><strong>Layers, not overwrites.</strong> Every style is its own adjustment layer at 70%, and grain moved to 7 separate presets.</li>
+    <li><strong>Layers, not overwrites.</strong> Every style is its own adjustment layer, and grain moved to 7 separate presets.</li>
   </ul>
 </section>
 

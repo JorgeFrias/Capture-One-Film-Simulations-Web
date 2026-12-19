@@ -35,26 +35,6 @@
     });
   });
 
-  // 3. Copy buttons.
-  $$('.copy').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var code = $(b.dataset.copy), st = $('#status'), old = b.textContent;
-      if (!code) return;
-      var done = function (msg) {
-        b.textContent = msg;
-        if (st) st.textContent = msg;
-        setTimeout(function () { b.textContent = old; if (st) st.textContent = ''; }, 2000);
-      };
-      var fail = function () {
-        var s = getSelection(), rg = document.createRange();
-        rg.selectNodeContents(code); s.removeAllRanges(); s.addRange(rg);
-        done('Select and copy');
-      };
-      if (!navigator.clipboard) return fail();
-      navigator.clipboard.writeText(code.textContent).then(function () { done('Copied'); }, fail);
-    });
-  });
-
   // 4. Catalogue as card strips + totals from data-catalog.json (static fallbacks stay on failure).
   function el(tag, text, cls) {
     var e = document.createElement(tag);
@@ -175,7 +155,4 @@
 
   }
 
-  // 5. Default install tab.
-  var os = $('#os-win'), pf = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
-  if (os && /win/i.test(pf)) os.checked = true;
 })();

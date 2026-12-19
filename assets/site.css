@@ -259,3 +259,9 @@ h3{font-size:18px;line-height:1.25;font-weight:500;letter-spacing:-.02em}
 .lab-curve{position:absolute;inset:0}
 .swap.stocks{flex-wrap:wrap;overflow:visible;margin-top:16px;gap:6px}
 .swap.stocks label{min-height:36px;padding:0 14px;font-size:13px}
+.releases{width:100%;margin-top:32px;border-collapse:collapse;font-size:var(--fs-small)}
+.releases th{text-align:left;font:400 var(--fs-mono)/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--text-faint);padding:0 16px 12px 0;border-bottom:1px solid var(--line)}
+.releases td{vertical-align:top;padding:16px 16px 16px 0;border-bottom:1px solid var(--line);color:var(--text-dim)}
+.releases td:first-child,.releases td:nth-child(2){white-space:nowrap}
+.releases td:last-child{max-width:60ch;overflow-wrap:anywhere}
+.releases a{color:var(--text)}

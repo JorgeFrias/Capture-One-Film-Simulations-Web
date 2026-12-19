@@ -76,8 +76,8 @@ h3{font-size:18px;line-height:1.25;font-weight:500;letter-spacing:-.02em}
 .ba-range{position:absolute;top:0;bottom:0;left:-22px;width:calc(100% + 44px);height:100%;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:ew-resize;touch-action:pan-y}
 .ba-range::-webkit-slider-runnable-track{height:100%;background:transparent}
 .ba-range::-moz-range-track{height:100%;background:transparent}
-.ba-range::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:100%;border:0;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.5 6 3.5 10l4 4M12.5 6l4 4-4 4'/%3E%3C/svg%3E") center/20px 20px no-repeat,radial-gradient(circle,var(--text) 0 17px,transparent 18px) center/44px 44px no-repeat,linear-gradient(var(--text),var(--text)) center/2px 100% no-repeat}
-.ba-range::-moz-range-thumb{width:44px;height:100%;border:0;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.5 6 3.5 10l4 4M12.5 6l4 4-4 4'/%3E%3C/svg%3E") center/20px 20px no-repeat,radial-gradient(circle,var(--text) 0 17px,transparent 18px) center/44px 44px no-repeat,linear-gradient(var(--text),var(--text)) center/2px 100% no-repeat}
+.ba-range::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:100%;border:0;box-shadow:none;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.5 6 3.5 10l4 4M12.5 6l4 4-4 4'/%3E%3C/svg%3E") center/20px 20px no-repeat,radial-gradient(circle,var(--text) 0 17px,transparent 18px) center/44px 44px no-repeat,linear-gradient(var(--text),var(--text)) center/2px 100% no-repeat}
+.ba-range::-moz-range-thumb{width:44px;height:100%;border:0;box-shadow:none;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.5 6 3.5 10l4 4M12.5 6l4 4-4 4'/%3E%3C/svg%3E") center/20px 20px no-repeat,radial-gradient(circle,var(--text) 0 17px,transparent 18px) center/44px 44px no-repeat,linear-gradient(var(--text),var(--text)) center/2px 100% no-repeat}
 .ba-range:focus-visible{outline:0}
 .cap{color:var(--text-dim);font-size:var(--fs-small);margin-top:12px}
 .hero-media .cap{margin:0}
@@ -180,7 +180,7 @@ h3{font-size:18px;line-height:1.25;font-weight:500;letter-spacing:-.02em}
 .exp-view{position:relative;aspect-ratio:3/2;overflow:hidden;border-radius:var(--r-img);background:var(--surface);margin-top:48px}
 .exp-view picture{position:absolute;inset:0;transition:opacity var(--ease)}
 .exp-view img{width:100%;height:100%;object-fit:cover;display:block}
-.exp-view.loading picture{opacity:.55}
+.exp-view.loading::after,.ba.loading .ba-frame::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;pointer-events:none;background:linear-gradient(90deg,transparent,var(--text),transparent) 0 0/40% 100% no-repeat,rgb(255 255 255/.15)}
 .meter{border:0;min-width:0;display:grid;grid-template-columns:repeat(7,1fr);margin-top:24px;border-top:1px solid var(--line)}
 .meter label{--t:linear-gradient(var(--text-faint),var(--text-faint));background:var(--t) 16.67% 0/1px 8px no-repeat,var(--t) 83.33% 0/1px 8px no-repeat;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:44px;padding:20px 0 8px;position:relative;color:var(--text-faint);text-align:center;cursor:pointer;transition:color var(--ease)}
 .meter label::before{content:"";position:absolute;top:0;left:50%;width:1px;height:14px;background:var(--text-dim);transition:height var(--ease),background var(--ease)}
@@ -244,7 +244,8 @@ h3{font-size:18px;line-height:1.25;font-weight:500;letter-spacing:-.02em}
   .pill{transition:background var(--ease),transform var(--ease)}
   .pill:active,.swap label:active{transform:scale(.97)}
   .ba picture{transition:opacity .35s ease}
-  .ba.loading .ba-after,.ba.loading .ba-before{opacity:.55}
+  .exp-view.loading::after,.ba.loading .ba-frame::after{animation:load 1.1s ease-in-out infinite}
+  @keyframes load{from{background-position:-70% 0,0 0}to{background-position:170% 0,0 0}}
   .info{opacity:0;transition:opacity .35s ease}
   .lab-side:has([value=bg]:checked) [data-for=bg],.lab-side:has([value=curve]:checked) [data-for=curve],.lab-side:has([value=film]:checked) [data-for=film],.lab-side:has([value=util]:checked) [data-for=util],.lab-side:has([value=grain]:checked) [data-for=grain]{opacity:1}
   .lab-view.grain .lab-grain{animation:grain .6s steps(5) infinite}

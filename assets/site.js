@@ -15,21 +15,32 @@
   });
 
   // 2. Pickers: swap before/after (pair) or after only (after) sources.
+  // Load the new photo in a detached copy first, so the shown one never drops back to an older image mid-load.
   function setPic(pic, p, alt) {
-    if (!pic) return;
-    var s = $('source', pic), i = $('img', pic);
-    if (s) s.srcset = p + '-800.avif 800w, ' + p + '-1600.avif 1600w';
-    if (i) { i.src = p + '-1200.jpg'; if (alt != null) i.alt = alt; }
+    if (!pic) return Promise.resolve();
+    var tok = pic.dataset.want = p;
+    var apply = function (el) {
+      var s = $('source', el), i = $('img', el);
+      if (s) s.srcset = p + '-800.avif 800w, ' + p + '-1600.avif 1600w';
+      if (i) { i.src = p + '-1200.jpg'; if (alt != null) i.alt = alt; }
+    };
+    var c = pic.cloneNode(true), ci = $('img', c);
+    if (ci) ci.removeAttribute('loading');
+    apply(c);
+    var ready = ci && ci.decode ? ci.decode().catch(function () {}) : Promise.resolve();
+    return ready.then(function () { if (pic.dataset.want === tok) apply(pic); });
   }
   $$('.swap, .meter').forEach(function (fs) {
     fs.addEventListener('change', function (e) {
       var r = e.target, fig = $(fs.dataset.target);
       if (!fig || r.type !== 'radio') return;
       var base = (fs.dataset.base || '') + r.value, pair = fs.dataset.mode !== 'after';
-      var ai = $('.ba-after img', fig);
-      if (ai) { fig.classList.add('loading'); ai.addEventListener('load', function () { fig.classList.remove('loading'); }, { once: true }); }
-      if (pair) setPic($('.ba-before', fig), base + '-before', r.dataset.altBefore);
-      setPic($('.ba-after', fig), pair ? base + '-after' : base, r.dataset.altAfter);
+      fig.classList.add('loading');
+      var tok = fig.dataset.want = base;
+      Promise.all([
+        pair && setPic($('.ba-before', fig), base + '-before', r.dataset.altBefore),
+        setPic($('.ba-after', fig), pair ? base + '-after' : base, r.dataset.altAfter)
+      ]).then(function () { if (fig.dataset.want === tok) fig.classList.remove('loading'); });
       var c = $('figcaption', fig);
       if (c && r.dataset.caption) c.textContent = r.dataset.caption;
     });

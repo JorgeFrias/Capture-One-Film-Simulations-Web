@@ -150,6 +150,39 @@
     setFilm();
   }
 
+  // 6b. Releases from the GitHub API: the full table on releases.html, the latest one under Install.
+  // Notes are one plain paragraph, so textContent is enough; the static links stay on failure.
+  var rows = $('#release-rows'), latest = $('#latest');
+  var day = function (iso) { return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); };
+  var stamp = function (iso) { var t = el('time', day(iso)); t.dateTime = iso.slice(0, 10); return t; };
+  if ((rows || latest) && window.fetch) {
+    fetch('https://api.github.com/repos/JorgeFrias/Capture-One-Film-Simulations/releases').then(function (r) {
+      if (!r.ok) throw r.status;
+      return r.json();
+    }).then(function (list) {
+      if (!list.length) return;
+      if (latest) {
+        var more = latest.firstChild;
+        latest.textContent = 'Latest: ' + list[0].tag_name + ', released ';
+        latest.appendChild(stamp(list[0].published_at));
+        latest.appendChild(document.createTextNode('. '));
+        more.textContent = 'See what changed';
+        latest.appendChild(more);
+      }
+      if (rows) {
+        rows.textContent = '';
+        list.forEach(function (rel) {
+          var tr = el('tr'), v = el('td', null, 'mono'), a = el('a', rel.tag_name), d = el('td');
+          a.href = rel.html_url; a.rel = 'noopener';
+          v.appendChild(a); tr.appendChild(v);
+          d.appendChild(stamp(rel.published_at)); tr.appendChild(d);
+          tr.appendChild(el('td', (rel.body || '').trim()));
+          rows.appendChild(tr);
+        });
+      }
+    }).catch(function () {});
+  }
+
   // 6. Motion: reveal sections below the fold, ease the closing photo in.
   if (!calm && 'IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {

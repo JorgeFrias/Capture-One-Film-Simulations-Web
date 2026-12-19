@@ -126,13 +126,14 @@
     }).catch(function () {});
   }
 
-  // 4b. Layer lab: original < base curve < film stock (opacity capped at the rendered 70%) < CSS grain.
+  // 4b. Layer lab: original < base curve < film stock (opacity capped at the strength the stock was rendered at) < CSS grain.
   var view = $('.lab-view'), film = $('#lab-film'), grain = $('#lab-grain');
   if (view && film) {
     var stockName = function () { var r = $('[name=labstock]:checked'); return r ? r.nextElementSibling.textContent : ''; };
+    var cap = function () { var r = $('[name=labstock]:checked'); return +(r && r.dataset.max || 70); };
     var setFilm = function () {
-      var v = film.value + '%', n = stockName();
-      view.style.setProperty('--film', Math.min(film.value, 70) / 70);
+      var v = film.value + '%', n = stockName(), m = cap();
+      view.style.setProperty('--film', Math.min(film.value, m) / m);
       film.setAttribute('aria-valuetext', v);
       $$('output[for=lab-film]').forEach(function (o) { o.textContent = v; });
       $('[data-show=film]').textContent = n + ' \u00b7 ' + v;
@@ -140,7 +141,7 @@
     };
     film.addEventListener('input', setFilm);
     $$('[name=labstock]').forEach(function (r) {
-      r.addEventListener('change', function () { setPic($('.lab-film', view), 'assets/img/' + r.value); setFilm(); });
+      r.addEventListener('change', function () { setPic($('.lab-film', view), 'assets/img/' + r.value); film.value = cap(); setFilm(); });
     });
     if (grain) grain.addEventListener('change', function () {
       view.classList.toggle('grain', grain.checked);

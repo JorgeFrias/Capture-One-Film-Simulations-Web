@@ -25,7 +25,7 @@ What it does:
 
 - Copies each style it needs into `Styles/_Render Temp/` and gives each copy a unique name ("RT Fuji - Fortia SP - 01 Base"). This is needed because Capture One applies styles by name, and about 70 of them are called "01 Base". The script never writes to the Layered clone. It removes the temp folder after a successful run and keeps it if the run fails.
 - If Capture One doesn't list the copies yet, the script stops and keeps the folder. Capture One needed one restart the first time the folder appeared; after that it picked up new copies without a restart.
-- For each line, it clones the source image's first variant, resets the clone to Capture One's defaults and removes its layers (two raws came in with an older look from their .xmp sidecars), then applies the styles, in order, to the clone's Background layer. Then it processes the clone with **Site Render** to `…/Capture One Film Sims Projects/site-renders/<stem>.jpg` and prints the clone's layers and their opacities, so you can check them. Each film style adds one layer at 70%. 01 Skin Tone adds its own layer at 100%. The base curve and grain styles have no layer of their own in their files, so they land on the Background layer.
+- For each line, it clones the source image's first variant, resets the clone to Capture One's defaults and removes its layers (two raws came in with an older look from their .xmp sidecars), then applies the styles, in order, to the clone's Background layer. Then it processes the clone with **Site Render** to `…/Capture One Film Sims Projects/site-renders/<stem>.jpg` and prints the clone's layers and their opacities, so you can check them. Each film style adds one layer at 70%, or 100% for black and white stocks. 01 Skin Tone adds its own layer at 100%. The base curve and grain styles have no layer of their own in their files, so they land on the Background layer.
 - `convert.sh` crops each render to 3:2 around the centre and writes `<stem>-800.avif`, `<stem>-1600.avif` (sips quality 60) and `<stem>-1200.jpg` (sips quality 75) to `assets/img/`. It strips all metadata and fails if any GPS data is left.
 
 The clones stay in the session after a run. Delete them by hand if you don't want them.
@@ -41,7 +41,7 @@ Environment overrides: `OUT=<folder>` and `RECIPE=<name>`.
 | `scene-03-curve` | 01 Film Standard only |
 | `scene-03-util` | after + 01 Skin Tone (Warm & Even) |
 | `scene-03-grain` | after + 03 Classic 35mm (ISO 400) |
-| `scene-03-<brand>-<stock>` | 01 Film Standard + `<Stock>` ▸ 01 Base (70%), for a film switcher |
+| `scene-03-<brand>-<stock>` | 01 Film Standard + `<Stock>` ▸ 01 Base (70%, or 100% for black and white), for a film switcher |
 
 The page already uses the `before` and `after` stems. Two ways the page could use the rest, if wanted:
 
